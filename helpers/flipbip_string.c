@@ -26,7 +26,7 @@
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
  */
-#include "flipbip_string.h"
+#include "flipt_string.h"
 #include <ctype.h>
 #include <stdint.h>
 #include <string.h>
@@ -34,11 +34,11 @@
 #include <memzero.h>
 #include <rc4.h>
 
-char* flipbip_strtok(char* s, const char* delim) {
+char* flipt_strtok(char* s, const char* delim) {
     static char* last;
-    return flipbip_strtok_r(s, delim, &last);
+    return flipt_strtok_r(s, delim, &last);
 }
-char* flipbip_strtok_r(char* s, const char* delim, char** last) {
+char* flipt_strtok_r(char* s, const char* delim, char** last) {
     char* spanp;
     int c, sc;
     char* tok;
@@ -77,7 +77,7 @@ cont:
     /* NOTREACHED */
 }
 
-void flipbip_btox(const unsigned char* in, int in_len, char* str) {
+void flipt_btox(const unsigned char* in, int in_len, char* str) {
     for(int i = 0; i < in_len; i++) {
         unsigned char n;
         unsigned char x = in[i];
@@ -91,7 +91,7 @@ void flipbip_btox(const unsigned char* in, int in_len, char* str) {
         }
     }
 }
-void flipbip_xtob(const char* str, unsigned char* out, int out_len) {
+void flipt_xtob(const char* str, unsigned char* out, int out_len) {
     int len = strlen(str) / 2;
     if(len > out_len) len = out_len;
     for(int i = 0; i < len; i++) {
@@ -106,7 +106,7 @@ void flipbip_xtob(const char* str, unsigned char* out, int out_len) {
     }
 }
 
-void flipbip_cipher(
+void flipt_cipher(
     const unsigned char* key_in,
     const unsigned int key_len,
     const char* in,
@@ -118,12 +118,12 @@ void flipbip_cipher(
     uint8_t buf[256];
     memzero(buf, 256);
 
-    flipbip_xtob(in, buf, io_len / 2);
+    flipt_xtob(in, buf, io_len / 2);
 
     rc4_init(&ctx, key_in, key_len);
     rc4_encrypt(&ctx, buf, 256);
 
-    flipbip_btox(buf, io_len / 2, out);
+    flipt_btox(buf, io_len / 2, out);
 
     memzero(buf, 256);
 }

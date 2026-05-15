@@ -1,27 +1,27 @@
-#include "../flipbip.h"
-#include "../helpers/flipbip_file.h"
+#include "../flipt.h"
+#include "../helpers/flipt_file.h"
 
-// #define FLIPBIP_SUBMENU_TEXT "** FlipBIP wallet " FLIPBIP_VERSION " **"
+// #define FLIPT_SUBMENU_TEXT "** FlipT wallet " FLIPT_VERSION " **"
 
-void flipbip_scene_menu_submenu_callback(void* context, uint32_t index) {
+void flipt_scene_menu_submenu_callback(void* context, uint32_t index) {
     furi_assert(context);
     FlipBip* app = context;
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
 }
 
-void flipbip_scene_menu_on_enter(void* context) {
+void flipt_scene_menu_on_enter(void* context) {
     FlipBip* app = context;
 
-    // // FlipBIP header with version
+    // // FlipT header with version
     // submenu_add_item(
     //     app->submenu,
-    //     FLIPBIP_SUBMENU_TEXT,
+    //     FLIPT_SUBMENU_TEXT,
     //     SubmenuIndexNOP,
-    //     flipbip_scene_menu_submenu_callback,
+    //     flipt_scene_menu_submenu_callback,
     //     app);
 
-    if(flipbip_has_file(FlipBipFileKey, NULL, false) &&
-       flipbip_has_file(FlipBipFileDat, NULL, false)) {
+    if(flipt_has_file(FlipBipFileKey, NULL, false) &&
+       flipt_has_file(FlipBipFileDat, NULL, false)) {
         for(uint32_t coin_type = 0; coin_type < NUM_COINS; coin_type++) {
             char wallet_menu_item[17] = "View      wallet";
             strncpy(
@@ -32,7 +32,7 @@ void flipbip_scene_menu_on_enter(void* context) {
                 app->submenu,
                 wallet_menu_item,
                 coin_type,
-                flipbip_scene_menu_submenu_callback,
+                flipt_scene_menu_submenu_callback,
                 app);
         }
 
@@ -40,25 +40,25 @@ void flipbip_scene_menu_on_enter(void* context) {
             app->submenu,
             "Regenerate wallet",
             SubmenuIndexScene1Renew,
-            flipbip_scene_menu_submenu_callback,
+            flipt_scene_menu_submenu_callback,
             app);
     } else {
         submenu_add_item(
             app->submenu,
             "Generate new wallet",
             SubmenuIndexScene1New,
-            flipbip_scene_menu_submenu_callback,
+            flipt_scene_menu_submenu_callback,
             app);
     }
     submenu_add_item(
         app->submenu,
         app->mnemonic_menu_text,
         SubmenuIndexScene1Import,
-        flipbip_scene_menu_submenu_callback,
+        flipt_scene_menu_submenu_callback,
         app);
 
     submenu_add_item(
-        app->submenu, "Settings", SubmenuIndexSettings, flipbip_scene_menu_submenu_callback, app);
+        app->submenu, "Settings", SubmenuIndexSettings, flipt_scene_menu_submenu_callback, app);
 
     submenu_set_selected_item(
         app->submenu, scene_manager_get_scene_state(app->scene_manager, FlipBipSceneMenu));
@@ -66,7 +66,7 @@ void flipbip_scene_menu_on_enter(void* context) {
     view_dispatcher_switch_to_view(app->view_dispatcher, FlipBipViewIdMenu);
 }
 
-bool flipbip_scene_menu_on_event(void* context, SceneManagerEvent event) {
+bool flipt_scene_menu_on_event(void* context, SceneManagerEvent event) {
     FlipBip* app = context;
     //UNUSED(app);
     if(event.type == SceneManagerEventTypeBack) {
@@ -111,7 +111,7 @@ bool flipbip_scene_menu_on_event(void* context, SceneManagerEvent event) {
     return false;
 }
 
-void flipbip_scene_menu_on_exit(void* context) {
+void flipt_scene_menu_on_exit(void* context) {
     FlipBip* app = context;
     submenu_reset(app->submenu);
 }

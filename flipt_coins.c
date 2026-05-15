@@ -1,4 +1,4 @@
-#include <flipbip_coins.h>
+#include <flipt_coins.h>
 
 // bip44_coin, xprv_version, xpub_version, addr_version, wif_version, addr_format
 const uint32_t COIN_INFO_ARRAY[NUM_COINS][COIN_INFO_SIZE] = {

@@ -20,13 +20,13 @@ jobs:
           repository: 'flipperdevices/flipperzero-firmware'
           ref: ${{ env.firmware_version }}
           submodules: true
-      - name: Checkout FlipBIP
+      - name: Checkout FlipT
         uses: actions/checkout@v3
         with:
-          path: 'applications_user/FlipBIP'
+          path: 'applications_user/FlipT'
       - name: Build FAPs
         run: ./fbt COMPACT=1 DEBUG=0 faps
-      - name: Check FlipBIP Built
-        run: test -f build/f7-firmware-C/.extapps/flipbip.fap
-      - name: Check FlipBIP Size
-        run: ls -l --block-size=K build/f7-firmware-C/.extapps/flipbip.fap
+      - name: Check FlipT Built
+        run: test -f build/f7-firmware-C/.extapps/flipt.fap
+      - name: Check FlipT Size
+        run: ls -l --block-size=K build/f7-firmware-C/.extapps/flipt.fap

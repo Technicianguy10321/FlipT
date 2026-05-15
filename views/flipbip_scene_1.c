@@ -1,13 +1,13 @@
-#include "../flipbip.h"
+#include "../flipt.h"
 #include <furi.h>
 #include <furi_hal.h>
 #include <input/input.h>
 #include <gui/elements.h>
 #include <storage/storage.h>
 #include <string.h>
-//#include "flipbip_icons.h"
-#include "../helpers/flipbip_string.h"
-#include "../helpers/flipbip_file.h"
+//#include "flipt_icons.h"
+#include "../helpers/flipt_string.h"
+#include "../helpers/flipt_file.h"
 // From: /lib/crypto
 #include <memzero.h>
 #include <rand.h>
@@ -90,7 +90,7 @@ static bool s_warn_insecure = false;
 #define WARN_INSECURE_TEXT_2 "Set BIP39 Passphrase"
 //static bool s_busy = false;
 
-void flipbip_scene_1_set_callback(
+void flipt_scene_1_set_callback(
     FlipBipScene1* instance,
     FlipBipScene1Callback callback,
     void* context) {
@@ -100,7 +100,7 @@ void flipbip_scene_1_set_callback(
     instance->context = context;
 }
 
-static void flipbip_scene_1_init_address(
+static void flipt_scene_1_init_address(
     char* addr_text,
     const HDNode* node,
     uint32_t coin_type,
@@ -142,7 +142,7 @@ static void flipbip_scene_1_init_address(
         addr_text[0] = '0';
         addr_text[1] = 'x';
         // Convert the hash to a hex string
-        flipbip_btox((uint8_t*)buf, 20, addr_text + 2);
+        flipt_btox((uint8_t*)buf, 20, addr_text + 2);
     }
 
     // Clear the address node
@@ -152,7 +152,7 @@ static void flipbip_scene_1_init_address(
 }
 
 static void
-    flipbip_scene_1_draw_generic(const char* text, const size_t line_len, const bool chunk) {
+    flipt_scene_1_draw_generic(const char* text, const size_t line_len, const bool chunk) {
     // Split the text into parts
     size_t len = line_len;
     if(len > MAX_TEXT_LEN) {
@@ -190,7 +190,7 @@ static void
     }
 }
 
-static void flipbip_scene_1_draw_mnemonic(const char* mnemonic) {
+static void flipt_scene_1_draw_mnemonic(const char* mnemonic) {
     // Delineate sections of the mnemonic every 4 words
     const size_t mnemonic_working_len = strlen(mnemonic) + 1;
     char* mnemonic_working = malloc(mnemonic_working_len);
@@ -206,7 +206,7 @@ static void flipbip_scene_1_draw_mnemonic(const char* mnemonic) {
     }
 
     // Split the mnemonic into parts
-    char* mnemonic_part = flipbip_strtok(mnemonic_working, ",");
+    char* mnemonic_part = flipt_strtok(mnemonic_working, ",");
     int mi = 0;
     while(mnemonic_part != NULL) {
         char* ptr = NULL;
@@ -232,7 +232,7 @@ static void flipbip_scene_1_draw_mnemonic(const char* mnemonic) {
             strncpy(ptr, mnemonic_part, strlen(mnemonic_part));
         }
 
-        mnemonic_part = flipbip_strtok(NULL, ",");
+        mnemonic_part = flipt_strtok(NULL, ",");
     }
 
     // Free the working mnemonic memory
@@ -240,20 +240,20 @@ static void flipbip_scene_1_draw_mnemonic(const char* mnemonic) {
     free(mnemonic_working);
 }
 
-static void flipbip_scene_1_draw_seed(FlipBipScene1Model* const model) {
+static void flipt_scene_1_draw_seed(FlipBipScene1Model* const model) {
     const size_t seed_working_len = 64 * 2 + 1;
     char* seed_working = malloc(seed_working_len);
     // Convert the seed to a hex string
-    flipbip_btox(model->seed, 64, seed_working);
+    flipt_btox(model->seed, 64, seed_working);
 
-    flipbip_scene_1_draw_generic(seed_working, 22, false);
+    flipt_scene_1_draw_generic(seed_working, 22, false);
 
     // Free the working seed memory
     memzero(seed_working, seed_working_len);
     free(seed_working);
 }
 
-static void flipbip_scene_1_clear_text() {
+static void flipt_scene_1_clear_text() {
     memzero((void*)s_disp_text1, MAX_TEXT_BUF);
     memzero((void*)s_disp_text2, MAX_TEXT_BUF);
     memzero((void*)s_disp_text3, MAX_TEXT_BUF);
@@ -262,34 +262,34 @@ static void flipbip_scene_1_clear_text() {
     memzero((void*)s_disp_text6, MAX_TEXT_BUF);
 }
 
-void flipbip_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
+void flipt_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
     //UNUSED(model);
     canvas_clear(canvas);
     canvas_set_color(canvas, ColorBlack);
 
-    flipbip_scene_1_clear_text();
+    flipt_scene_1_clear_text();
     if(model->page == PAGE_INFO) {
-        flipbip_scene_1_draw_generic(TEXT_INFO, 27, false);
+        flipt_scene_1_draw_generic(TEXT_INFO, 27, false);
     } else if(model->page == PAGE_MNEMONIC) {
-        flipbip_scene_1_draw_mnemonic(model->mnemonic);
+        flipt_scene_1_draw_mnemonic(model->mnemonic);
     } else if(model->page == PAGE_SEED) {
-        flipbip_scene_1_draw_seed(model);
+        flipt_scene_1_draw_seed(model);
     } else if(model->page == PAGE_XPRV_ROOT) {
-        flipbip_scene_1_draw_generic(model->xprv_root, 20, false);
+        flipt_scene_1_draw_generic(model->xprv_root, 20, false);
     } else if(model->page == PAGE_XPRV_ACCT) {
-        flipbip_scene_1_draw_generic(model->xprv_account, 20, false);
+        flipt_scene_1_draw_generic(model->xprv_account, 20, false);
     } else if(model->page == PAGE_XPUB_ACCT) {
-        flipbip_scene_1_draw_generic(model->xpub_account, 20, false);
+        flipt_scene_1_draw_generic(model->xpub_account, 20, false);
     } else if(model->page == PAGE_XPRV_EXTD) {
-        flipbip_scene_1_draw_generic(model->xprv_extended, 20, false);
+        flipt_scene_1_draw_generic(model->xprv_extended, 20, false);
     } else if(model->page == PAGE_XPUB_EXTD) {
-        flipbip_scene_1_draw_generic(model->xpub_extended, 20, false);
+        flipt_scene_1_draw_generic(model->xpub_extended, 20, false);
     } else if(model->page >= PAGE_ADDR_BEGIN && model->page <= PAGE_ADDR_END) {
         size_t line_len = 12;
         if(model->coin_type == CoinTypeETH60) {
             line_len = 14;
         }
-        flipbip_scene_1_draw_generic(
+        flipt_scene_1_draw_generic(
             model->recv_addresses[model->page - PAGE_ADDR_BEGIN], line_len, true);
     }
 
@@ -299,7 +299,7 @@ void flipbip_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
         canvas_draw_str(canvas, 7, 30, s_derivation_text);
         // canvas_draw_icon(canvas, 86, 22, &I_Keychain_39x36);
         canvas_set_font(canvas, FontSecondary);
-        canvas_draw_str_aligned(canvas, 125, 2, AlignRight, AlignTop, FLIPBIP_VERSION);
+        canvas_draw_str_aligned(canvas, 125, 2, AlignRight, AlignTop, FLIPT_VERSION);
         if(s_warn_insecure) {
             canvas_draw_str(canvas, 2, 50, WARN_INSECURE_TEXT_1);
             canvas_draw_str(canvas, 2, 60, WARN_INSECURE_TEXT_2);
@@ -320,14 +320,14 @@ void flipbip_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
         // draw address number
         const unsigned char addr_num[1] = {(unsigned char)(model->page - PAGE_ADDR_BEGIN)};
         char addr_num_text[3] = {0};
-        flipbip_btox(addr_num, 1, addr_num_text);
+        flipt_btox(addr_num, 1, addr_num_text);
         addr_num_text[0] = '/';
         canvas_draw_str_aligned(canvas, 125, 2, AlignRight, AlignTop, addr_num_text);
 
         // draw QR code file path
         char addr_name_text[14] = {0};
         strcpy(addr_name_text, COIN_TEXT_ARRAY[model->coin_type][COIN_TEXT_LABEL]);
-        flipbip_btox(addr_num, 1, addr_name_text + strlen(addr_name_text));
+        flipt_btox(addr_num, 1, addr_name_text + strlen(addr_name_text));
         strcpy(addr_name_text + strlen(addr_name_text), TEXT_QRFILE_EXT);
         //elements_button_right(canvas, addr_name_text);
         canvas_draw_str_aligned(canvas, 125, 53, AlignRight, AlignTop, addr_name_text);
@@ -349,7 +349,7 @@ void flipbip_scene_1_draw(Canvas* canvas, FlipBipScene1Model* model) {
     }
 }
 
-static int flipbip_scene_1_model_init(
+static int flipt_scene_1_model_init(
     FlipBipScene1Model* const model,
     const int strength,
     const uint32_t coin_type,
@@ -366,8 +366,8 @@ static int flipbip_scene_1_model_init(
     memzero(mnemonic, TEXT_BUFFER_SIZE);
 
     // Check if the mnemonic key & data is already saved in persistent storage, or overwrite is true
-    if(overwrite || (!flipbip_has_file(FlipBipFileKey, NULL, false) &&
-                     !flipbip_has_file(FlipBipFileDat, NULL, false))) {
+    if(overwrite || (!flipt_has_file(FlipBipFileKey, NULL, false) &&
+                     !flipt_has_file(FlipBipFileDat, NULL, false))) {
         // Set mnemonic only mode
         model->mnemonic_only = true;
         // Generate a random mnemonic using trezor-crypto
@@ -376,14 +376,14 @@ static int flipbip_scene_1_model_init(
         if(mnemonic_check(mnemonic_gen) == 0)
             return FlipBipStatusMnemonicCheckError; // 13 = mnemonic check error
         // Save the mnemonic to persistent storage
-        else if(!flipbip_save_file_secure(mnemonic_gen))
+        else if(!flipt_save_file_secure(mnemonic_gen))
             return FlipBipStatusSaveError; // 12 = save error
         // Clear the generated mnemonic from memory
         mnemonic_clear();
     }
 
     // Load the mnemonic from persistent storage
-    if(!flipbip_load_file_secure(mnemonic)) {
+    if(!flipt_load_file_secure(mnemonic)) {
         // Set mnemonic only mode for this error for memory cleanup purposes
         model->mnemonic_only = true;
         return FlipBipStatusLoadError; // 11 = load error
@@ -472,15 +472,15 @@ static int flipbip_scene_1_model_init(
     for(uint8_t a = 0; a < NUM_ADDRS; a++) {
         model->recv_addresses[a] = malloc(MAX_ADDR_BUF);
         memzero(model->recv_addresses[a], MAX_ADDR_BUF);
-        flipbip_scene_1_init_address(model->recv_addresses[a], node, coin_type, a);
+        flipt_scene_1_init_address(model->recv_addresses[a], node, coin_type, a);
 
         // Save QR code file
         memzero(buf, buflen);
         strcpy(buf, COIN_TEXT_ARRAY[coin_type][COIN_TEXT_LABEL]);
         const unsigned char addr_num[1] = {a};
-        flipbip_btox(addr_num, 1, buf + strlen(buf));
+        flipt_btox(addr_num, 1, buf + strlen(buf));
         strcpy(buf + strlen(buf), TEXT_QRFILE_EXT);
-        flipbip_save_qrfile(
+        flipt_save_qrfile(
             COIN_TEXT_ARRAY[coin_type][COIN_TEXT_NAME], model->recv_addresses[a], buf);
         memzero(buf, buflen);
     }
@@ -496,7 +496,7 @@ static int flipbip_scene_1_model_init(
     return FlipBipStatusSuccess;
 }
 
-bool flipbip_scene_1_input(InputEvent* event, void* context) {
+bool flipt_scene_1_input(InputEvent* event, void* context) {
     furi_assert(context);
     FlipBipScene1* instance = context;
 
@@ -567,7 +567,7 @@ bool flipbip_scene_1_input(InputEvent* event, void* context) {
     return true;
 }
 
-void flipbip_scene_1_exit(void* context) {
+void flipt_scene_1_exit(void* context) {
     furi_assert(context);
     FlipBipScene1* instance = (FlipBipScene1*)context;
 
@@ -603,10 +603,10 @@ void flipbip_scene_1_exit(void* context) {
         },
         true);
 
-    flipbip_scene_1_clear_text();
+    flipt_scene_1_clear_text();
 }
 
-void flipbip_scene_1_enter(void* context) {
+void flipt_scene_1_enter(void* context) {
     furi_assert(context);
     FlipBipScene1* instance = (FlipBipScene1*)context;
 
@@ -643,9 +643,9 @@ void flipbip_scene_1_enter(void* context) {
     // Wait a beat to allow the display time to update to the loading screen
     furi_thread_flags_wait(0, FuriFlagWaitAny, 50);
 
-    //flipbip_play_happy_bump(app);
+    //flipt_play_happy_bump(app);
     //notification_message(app->notification, &sequence_blink_cyan_100);
-    //flipbip_led_set_rgb(app, 255, 0, 0);
+    //flipt_led_set_rgb(app, 255, 0, 0);
 
     with_view_model(
         instance->view,
@@ -654,7 +654,7 @@ void flipbip_scene_1_enter(void* context) {
             // s_busy = true;
 
             const int status =
-                flipbip_scene_1_model_init(model, strength, coin_type, overwrite, passphrase_text);
+                flipt_scene_1_model_init(model, strength, coin_type, overwrite, passphrase_text);
 
             // nonzero status, free the mnemonic
             if(status != FlipBipStatusSuccess) {
@@ -667,15 +667,15 @@ void flipbip_scene_1_enter(void* context) {
             if(status == FlipBipStatusSaveError) {
                 model->mnemonic = "ERROR:,Save error";
                 model->page = PAGE_MNEMONIC;
-                //flipbip_play_long_bump(app);
+                //flipt_play_long_bump(app);
             } else if(status == FlipBipStatusLoadError) {
                 model->mnemonic = "ERROR:,Load error";
                 model->page = PAGE_MNEMONIC;
-                //flipbip_play_long_bump(app);
+                //flipt_play_long_bump(app);
             } else if(status == FlipBipStatusMnemonicCheckError) {
                 model->mnemonic = "ERROR:,Mnemonic check error";
                 model->page = PAGE_MNEMONIC;
-                //flipbip_play_long_bump(app);
+                //flipt_play_long_bump(app);
             }
 
             // s_busy = false;
@@ -688,15 +688,15 @@ void flipbip_scene_1_enter(void* context) {
         true);
 }
 
-FlipBipScene1* flipbip_scene_1_alloc() {
+FlipBipScene1* flipt_scene_1_alloc() {
     FlipBipScene1* instance = malloc(sizeof(FlipBipScene1));
     instance->view = view_alloc();
     view_allocate_model(instance->view, ViewModelTypeLocking, sizeof(FlipBipScene1Model));
     view_set_context(instance->view, instance); // furi_assert crashes in events without this
-    view_set_draw_callback(instance->view, (ViewDrawCallback)flipbip_scene_1_draw);
-    view_set_input_callback(instance->view, flipbip_scene_1_input);
-    view_set_enter_callback(instance->view, flipbip_scene_1_enter);
-    view_set_exit_callback(instance->view, flipbip_scene_1_exit);
+    view_set_draw_callback(instance->view, (ViewDrawCallback)flipt_scene_1_draw);
+    view_set_input_callback(instance->view, flipt_scene_1_input);
+    view_set_enter_callback(instance->view, flipt_scene_1_enter);
+    view_set_exit_callback(instance->view, flipt_scene_1_exit);
 
     // allocate the address node
     s_addr_node = (HDNode*)malloc(sizeof(HDNode));
@@ -712,7 +712,7 @@ FlipBipScene1* flipbip_scene_1_alloc() {
     return instance;
 }
 
-void flipbip_scene_1_free(FlipBipScene1* instance) {
+void flipt_scene_1_free(FlipBipScene1* instance) {
     furi_assert(instance);
 
     with_view_model(instance->view, FlipBipScene1Model * model, { UNUSED(model); }, true);
@@ -722,7 +722,7 @@ void flipbip_scene_1_free(FlipBipScene1* instance) {
     free(s_addr_node);
 
     // free the display text
-    flipbip_scene_1_clear_text();
+    flipt_scene_1_clear_text();
     free(s_disp_text1);
     free(s_disp_text2);
     free(s_disp_text3);
@@ -734,7 +734,7 @@ void flipbip_scene_1_free(FlipBipScene1* instance) {
     free(instance);
 }
 
-View* flipbip_scene_1_get_view(FlipBipScene1* instance) {
+View* flipt_scene_1_get_view(FlipBipScene1* instance) {
     furi_assert(instance);
     return instance->view;
 }

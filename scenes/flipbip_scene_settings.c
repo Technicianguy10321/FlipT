@@ -1,4 +1,4 @@
-#include "../flipbip.h"
+#include "../flipt.h"
 #include <lib/toolbox/value_index.h>
 // From: lib/crypto
 #include <memzero.h>
@@ -26,14 +26,14 @@ const uint32_t passphrase_value[2] = {
     FlipBipPassphraseOn,
 };
 
-static void flipbip_scene_settings_set_bip39_strength(VariableItem* item) {
+static void flipt_scene_settings_set_bip39_strength(VariableItem* item) {
     FlipBip* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
     variable_item_set_current_value_text(item, bip39_strength_text[index]);
     app->bip39_strength = bip39_strength_value[index];
 }
 
-static void flipbip_scene_settings_set_passphrase(VariableItem* item) {
+static void flipt_scene_settings_set_passphrase(VariableItem* item) {
     FlipBip* app = variable_item_get_context(item);
     uint8_t index = variable_item_get_current_value_index(item);
     variable_item_set_current_value_text(item, passphrase_text[index]);
@@ -48,19 +48,19 @@ static void flipbip_scene_settings_set_passphrase(VariableItem* item) {
     }
 }
 
-void flipbip_scene_settings_submenu_callback(void* context, uint32_t index) {
+void flipt_scene_settings_submenu_callback(void* context, uint32_t index) {
     FlipBip* app = context;
     view_dispatcher_send_custom_event(app->view_dispatcher, index);
 }
 
-void flipbip_scene_settings_on_enter(void* context) {
+void flipt_scene_settings_on_enter(void* context) {
     FlipBip* app = context;
     VariableItem* item;
     uint8_t value_index;
 
     // BIP39 strength
     item = variable_item_list_add(
-        app->variable_item_list, "BIP39 Words:", 3, flipbip_scene_settings_set_bip39_strength, app);
+        app->variable_item_list, "BIP39 Words:", 3, flipt_scene_settings_set_bip39_strength, app);
     value_index = value_index_uint32(app->bip39_strength, bip39_strength_value, 3);
     variable_item_set_current_value_index(item, value_index);
     variable_item_set_current_value_text(item, bip39_strength_text[value_index]);
@@ -70,7 +70,7 @@ void flipbip_scene_settings_on_enter(void* context) {
         app->variable_item_list,
         "BIP39 Passphrase:",
         2,
-        flipbip_scene_settings_set_passphrase,
+        flipt_scene_settings_set_passphrase,
         app);
     value_index = value_index_uint32(app->passphrase, passphrase_value, 2);
     variable_item_set_current_value_index(item, value_index);
@@ -79,7 +79,7 @@ void flipbip_scene_settings_on_enter(void* context) {
     view_dispatcher_switch_to_view(app->view_dispatcher, FlipBipViewIdSettings);
 }
 
-bool flipbip_scene_settings_on_event(void* context, SceneManagerEvent event) {
+bool flipt_scene_settings_on_event(void* context, SceneManagerEvent event) {
     FlipBip* app = context;
     UNUSED(app);
     bool consumed = false;
@@ -88,7 +88,7 @@ bool flipbip_scene_settings_on_event(void* context, SceneManagerEvent event) {
     return consumed;
 }
 
-void flipbip_scene_settings_on_exit(void* context) {
+void flipt_scene_settings_on_exit(void* context) {
     FlipBip* app = context;
     variable_item_list_set_selected_item(app->variable_item_list, 0);
     variable_item_list_reset(app->variable_item_list);

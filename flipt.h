@@ -12,11 +12,11 @@
 #include <gui/modules/dialog_ex.h>
 #include <gui/modules/variable_item_list.h>
 #include <gui/modules/text_input.h>
-#include "scenes/flipbip_scene.h"
-#include "views/flipbip_scene_1.h"
-#include "flipbip_coins.h"
+#include "scenes/flipt_scene.h"
+#include "views/flipt_scene_1.h"
+#include "flipt_coins.h"
 
-#define FLIPBIP_VERSION  "v1.18"
+#define FLIPT_VERSION  "v1.18"
 #define TEXT_BUFFER_SIZE 256
 
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     VariableItemList* variable_item_list;
     TextInput* text_input;
     DialogEx* renew_dialog;
-    FlipBipScene1* flipbip_scene_1;
+    FlipBipScene1* flipt_scene_1;
     char* mnemonic_menu_text;
     // Settings options
     int bip39_strength;

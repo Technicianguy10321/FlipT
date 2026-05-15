@@ -1,5 +1,5 @@
-#include "flipbip.h"
-#include "helpers/flipbip_file.h"
+#include "flipt.h"
+#include "helpers/flipt_file.h"
 // From: lib/crypto
 #include <memzero.h>
 #include <bip39.h>
@@ -8,20 +8,20 @@
 #define MNEMONIC_MENU_SUCCESS "Import seed (success)"
 #define MNEMONIC_MENU_FAILURE "Import seed (failed!)"
 
-bool flipbip_custom_event_callback(void* context, uint32_t event) {
+bool flipt_custom_event_callback(void* context, uint32_t event) {
     furi_assert(context);
     FlipBip* app = context;
     return scene_manager_handle_custom_event(app->scene_manager, event);
 }
 
-void flipbip_tick_event_callback(void* context) {
+void flipt_tick_event_callback(void* context) {
     furi_assert(context);
     FlipBip* app = context;
     scene_manager_handle_tick_event(app->scene_manager);
 }
 
 //leave app if back button pressed
-bool flipbip_navigation_event_callback(void* context) {
+bool flipt_navigation_event_callback(void* context) {
     furi_assert(context);
     FlipBip* app = context;
     return scene_manager_handle_back_event(app->scene_manager);
@@ -54,17 +54,17 @@ static void text_input_callback(void* context) {
                 if(mnemonic_check(app->import_mnemonic_text) == 0)
                     status = FlipBipStatusMnemonicCheckError; // 13 = mnemonic check error
                 // Save the mnemonic to persistent storage
-                else if(!flipbip_save_file_secure(app->import_mnemonic_text))
+                else if(!flipt_save_file_secure(app->import_mnemonic_text))
                     status = FlipBipStatusSaveError; // 12 = save error
 
                 if(status == FlipBipStatusSuccess) {
                     app->mnemonic_menu_text = MNEMONIC_MENU_SUCCESS;
                     //notification_message(app->notification, &sequence_blink_cyan_100);
-                    //flipbip_play_happy_bump(app);
+                    //flipt_play_happy_bump(app);
                 } else {
                     app->mnemonic_menu_text = MNEMONIC_MENU_FAILURE;
                     //notification_message(app->notification, &sequence_blink_red_100);
-                    //flipbip_play_long_bump(app);
+                    //flipt_play_long_bump(app);
                 }
 
                 memzero(app->import_mnemonic_text, TEXT_BUFFER_SIZE);
@@ -90,7 +90,7 @@ static void text_input_callback(void* context) {
     }
 }
 
-static void flipbip_scene_renew_dialog_callback(DialogExResult result, void* context) {
+static void flipt_scene_renew_dialog_callback(DialogExResult result, void* context) {
     FlipBip* app = context;
     if(result == DialogExResultRight) {
         app->wallet_create(app);
@@ -99,14 +99,14 @@ static void flipbip_scene_renew_dialog_callback(DialogExResult result, void* con
     }
 }
 
-static void flipbip_wallet_create(void* context) {
+static void flipt_wallet_create(void* context) {
     FlipBip* app = context;
     furi_assert(app);
     scene_manager_set_scene_state(app->scene_manager, FlipBipSceneMenu, SubmenuIndexScene1New);
     scene_manager_next_scene(app->scene_manager, FlipBipSceneScene_1);
 }
 
-FlipBip* flipbip_app_alloc() {
+FlipBip* flipt_app_alloc() {
     FlipBip* app = malloc(sizeof(FlipBip));
     app->gui = furi_record_open(RECORD_GUI);
     //app->notification = furi_record_open(RECORD_NOTIFICATION);
@@ -117,13 +117,13 @@ FlipBip* flipbip_app_alloc() {
     // Scene additions
     app->view_dispatcher = view_dispatcher_alloc();
 
-    app->scene_manager = scene_manager_alloc(&flipbip_scene_handlers, app);
+    app->scene_manager = scene_manager_alloc(&flipt_scene_handlers, app);
     view_dispatcher_set_event_callback_context(app->view_dispatcher, app);
     view_dispatcher_set_navigation_event_callback(
-        app->view_dispatcher, flipbip_navigation_event_callback);
+        app->view_dispatcher, flipt_navigation_event_callback);
     view_dispatcher_set_tick_event_callback(
-        app->view_dispatcher, flipbip_tick_event_callback, 100);
-    view_dispatcher_set_custom_event_callback(app->view_dispatcher, flipbip_custom_event_callback);
+        app->view_dispatcher, flipt_tick_event_callback, 100);
+    view_dispatcher_set_custom_event_callback(app->view_dispatcher, flipt_custom_event_callback);
     app->submenu = submenu_alloc();
 
     // Settings
@@ -141,9 +141,9 @@ FlipBip* flipbip_app_alloc() {
 
     view_dispatcher_add_view(
         app->view_dispatcher, FlipBipViewIdMenu, submenu_get_view(app->submenu));
-    app->flipbip_scene_1 = flipbip_scene_1_alloc();
+    app->flipt_scene_1 = flipt_scene_1_alloc();
     view_dispatcher_add_view(
-        app->view_dispatcher, FlipBipViewIdScene1, flipbip_scene_1_get_view(app->flipbip_scene_1));
+        app->view_dispatcher, FlipBipViewIdScene1, flipt_scene_1_get_view(app->flipt_scene_1));
     app->variable_item_list = variable_item_list_alloc();
     view_dispatcher_add_view(
         app->view_dispatcher,
@@ -163,9 +163,9 @@ FlipBip* flipbip_app_alloc() {
     view_dispatcher_add_view(
         app->view_dispatcher, FlipBipViewIdTextInput, text_input_get_view(app->text_input));
 
-    app->wallet_create = flipbip_wallet_create;
+    app->wallet_create = flipt_wallet_create;
     app->renew_dialog = dialog_ex_alloc();
-    dialog_ex_set_result_callback(app->renew_dialog, flipbip_scene_renew_dialog_callback);
+    dialog_ex_set_result_callback(app->renew_dialog, flipt_scene_renew_dialog_callback);
     dialog_ex_set_context(app->renew_dialog, app);
     dialog_ex_set_left_button_text(app->renew_dialog, "No");
     dialog_ex_set_right_button_text(app->renew_dialog, "Yes");
@@ -184,7 +184,7 @@ FlipBip* flipbip_app_alloc() {
     return app;
 }
 
-void flipbip_app_free(FlipBip* app) {
+void flipt_app_free(FlipBip* app) {
     furi_assert(app);
 
     // Scene manager
@@ -213,13 +213,13 @@ void flipbip_app_free(FlipBip* app) {
     free(app);
 }
 
-int32_t flipbip_app(void* p) {
+int32_t flipt_app(void* p) {
     UNUSED(p);
-    FlipBip* app = flipbip_app_alloc();
+    FlipBip* app = flipt_app_alloc();
 
     // Disabled because causes exit on custom firmwares such as RM
     /*if(!furi_hal_region_is_provisioned()) {
-        flipbip_app_free(app);
+        flipt_app_free(app);
         return 1;
     }*/
 
@@ -232,7 +232,7 @@ int32_t flipbip_app(void* p) {
     view_dispatcher_run(app->view_dispatcher);
 
     furi_hal_power_suppress_charge_exit();
-    flipbip_app_free(app);
+    flipt_app_free(app);
 
     return 0;
 }

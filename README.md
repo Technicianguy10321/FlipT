@@ -1,6 +1,6 @@
-# FlipBIP - BIP32/39/44
+# FlipT - BIP32/39/44
 
-[![Build](https://github.com/xtruan/FlipBIP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/xtruan/FlipBIP/actions/workflows/build.yml)
+[![Build](https://github.com/xtruan/FlipT/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/xtruan/FlipT/actions/workflows/build.yml)
 
 ## Crypto toolkit for Flipper Zero
 - Last built against `1.0.1` Flipper Zero firmware release
@@ -16,7 +16,7 @@
 The goal of this project is to see how much crypto functionality can be brought to the Flipper Zero.
 
 ## How to install on Flipper Zero (from app store)
-- Install from here: https://lab.flipper.net/apps/flipbip
+- Install from here: https://lab.flipper.net/apps/flipt
 
 ## How to install on Flipper Zero (from source)
 - If you do not have one, download a Flipper Zero firmware to get the `fbt` build tool
@@ -26,7 +26,7 @@ The goal of this project is to see how much crypto functionality can be brought 
 
 Then run the command: 
  ```
-./fbt COMPACT=1 DEBUG=0 launch_app APPSRC=applications_user/FlipBIP
+./fbt COMPACT=1 DEBUG=0 launch_app APPSRC=applications_user/FlipT
  ```
 The application will be compiled and copied onto your device
 
@@ -48,14 +48,14 @@ The application will be compiled and copied onto your device
   - Generation of offline `m/44'/133'/0'/0` ZEC transparent address wallet (by @wh00hw)
   - Similar features to: https://iancoleman.io/bip39/
 - Saving wallets to SD card
-  - Wallets are saved to SD card upon creation in `apps_data/flipbip`
+  - Wallets are saved to SD card upon creation in `apps_data/flipt`
       - NOTE: `apps_data` folder must already exist on SD card!
   - Saved wallets can be viewed between app runs
   - Wallets are encrypted with a randomly generated key, and that key is also encrypted
-      - `.flipbip.dat` and `.flipbip.key` files are both required to be in `apps_data/flipbip`
-      - Backups of both these files `.flipbip.dat.bak` and `.flipbip.key.bak` are also maintained
+      - `.flipt.dat` and `.flipt.key` files are both required to be in `apps_data/flipt`
+      - Backups of both these files `.flipt.dat.bak` and `.flipt.key.bak` are also maintained
       - If you want to externally back up your wallet, I recommend copying all these files, and storing the `key` and `dat` files seperately
-  - NOTE: The wallets should be decently tough to crack off of a Flipper, however any Flipper with the app installed can load a wallet in the `apps_data/flipbip` directory if both the `key` and `dat` file are present. Therefore, it is HIGHLY RECOMMENDED to use the BIP39 passphrase functionality and store the passphrase in your brain or on paper separately from the Flipper!
+  - NOTE: The wallets should be decently tough to crack off of a Flipper, however any Flipper with the app installed can load a wallet in the `apps_data/flipt` directory if both the `key` and `dat` file are present. Therefore, it is HIGHLY RECOMMENDED to use the BIP39 passphrase functionality and store the passphrase in your brain or on paper separately from the Flipper!
 - BIP39 passphrase support
   - Configured in settings, not persisted between runs for security
 - Import your own mnemonic
@@ -64,7 +64,7 @@ The application will be compiled and copied onto your device
 - Improved receive address generation features
   - Addresses are now generated at the same time as other pieces of wallet info
     - This slows down initial wallet load, but makes UI much more responsive
-  - QR code files are now generated for each address and stored in the `apps_data/flipbip` directory
+  - QR code files are now generated for each address and stored in the `apps_data/flipt` directory
     - This app is required to view the QR code files: https://github.com/bmatcuk/flipperzero-qrcode
     - NOTE: This happens during the `View Wallet` step; you must view a wallet after generating/importing a wallet in order to ensure the address QR files are correct
 - Broke out crypto functionality into its own library using `fap_private_libs` feature

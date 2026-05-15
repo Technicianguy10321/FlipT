@@ -1,24 +1,24 @@
-#include "flipbip_file.h"
+#include "flipt_file.h"
 #include <storage/storage.h>
 #include <loader/loader.h>
-#include "../helpers/flipbip_string.h"
+#include "../helpers/flipt_string.h"
 // From: lib/crypto
 #include <memzero.h>
 #include <rand.h>
 
-// #define FLIPBIP_APP_BASE_FOLDER APP_DATA_PATH("flipbip")
-#define FLIPBIP_APP_BASE_FOLDER            EXT_PATH("apps_data/flipbip")
-#define FLIPBIP_APP_BASE_FOLDER_PATH(path) FLIPBIP_APP_BASE_FOLDER "/" path
-#define FLIPBIP_DAT_FILE_NAME              ".flipbip.dat"
-// #define FLIPBIP_DAT_FILE_NAME ".flipbip.dat.txt"
-#define FLIPBIP_DAT_FILE_NAME_BAK          ".flipbip.dat.bak"
-#define FLIPBIP_KEY_FILE_NAME              ".flipbip.key"
-// #define FLIPBIP_KEY_FILE_NAME ".flipbip.key.txt"
-#define FLIPBIP_KEY_FILE_NAME_BAK          ".flipbip.key.bak"
-#define FLIPBIP_DAT_PATH                   FLIPBIP_APP_BASE_FOLDER_PATH(FLIPBIP_DAT_FILE_NAME)
-#define FLIPBIP_DAT_PATH_BAK               FLIPBIP_APP_BASE_FOLDER_PATH(FLIPBIP_DAT_FILE_NAME_BAK)
-#define FLIPBIP_KEY_PATH                   FLIPBIP_APP_BASE_FOLDER_PATH(FLIPBIP_KEY_FILE_NAME)
-#define FLIPBIP_KEY_PATH_BAK               FLIPBIP_APP_BASE_FOLDER_PATH(FLIPBIP_KEY_FILE_NAME_BAK)
+// #define FLIPT_APP_BASE_FOLDER APP_DATA_PATH("flipt")
+#define FLIPT_APP_BASE_FOLDER            EXT_PATH("apps_data/flipt")
+#define FLIPT_APP_BASE_FOLDER_PATH(path) FLIPT_APP_BASE_FOLDER "/" path
+#define FLIPT_DAT_FILE_NAME              ".flipt.dat"
+// #define FLIPT_DAT_FILE_NAME ".flipt.dat.txt"
+#define FLIPT_DAT_FILE_NAME_BAK          ".flipt.dat.bak"
+#define FLIPT_KEY_FILE_NAME              ".flipt.key"
+// #define FLIPT_KEY_FILE_NAME ".flipt.key.txt"
+#define FLIPT_KEY_FILE_NAME_BAK          ".flipt.key.bak"
+#define FLIPT_DAT_PATH                   FLIPT_APP_BASE_FOLDER_PATH(FLIPT_DAT_FILE_NAME)
+#define FLIPT_DAT_PATH_BAK               FLIPT_APP_BASE_FOLDER_PATH(FLIPT_DAT_FILE_NAME_BAK)
+#define FLIPT_KEY_PATH                   FLIPT_APP_BASE_FOLDER_PATH(FLIPT_KEY_FILE_NAME)
+#define FLIPT_KEY_PATH_BAK               FLIPT_APP_BASE_FOLDER_PATH(FLIPT_KEY_FILE_NAME_BAK)
 
 const char* TEXT_QRFILE = "Filetype: QRCode\n"
                           "Version: 0\n"
@@ -32,7 +32,7 @@ const char* FILE_HSTR = "fb01";
 const char* FILE_K1 = "fb0131d5cf688221c109163908ebe51debb46227c6cc8b37641910833222772a"
                       "baefe6d9ceb651842260e0d1e05e3b90d15e7d5ffaaabc0207bf200a117793a2";
 
-bool flipbip_load_file(
+bool flipt_load_file(
     char* settings,
     size_t slen,
     const FlipBipFile file_type,
@@ -41,11 +41,11 @@ bool flipbip_load_file(
     const char* path;
     char path_buf[FILE_MAX_PATH_LEN] = {0};
     if(file_type == FlipBipFileKey) {
-        path = FLIPBIP_KEY_PATH;
+        path = FLIPT_KEY_PATH;
     } else if(file_type == FlipBipFileDat) {
-        path = FLIPBIP_DAT_PATH;
+        path = FLIPT_DAT_PATH;
     } else {
-        strcpy(path_buf, FLIPBIP_APP_BASE_FOLDER); // 22
+        strcpy(path_buf, FLIPT_APP_BASE_FOLDER); // 22
         strcpy(path_buf + strlen(path_buf), "/");
         strcpy(path_buf + strlen(path_buf), file_name);
         path = path_buf;
@@ -93,16 +93,16 @@ bool flipbip_load_file(
     return ret;
 }
 
-bool flipbip_has_file(const FlipBipFile file_type, const char* file_name, const bool remove) {
+bool flipt_has_file(const FlipBipFile file_type, const char* file_name, const bool remove) {
     bool ret = false;
     const char* path;
     char path_buf[FILE_MAX_PATH_LEN] = {0};
     if(file_type == FlipBipFileKey) {
-        path = FLIPBIP_KEY_PATH;
+        path = FLIPT_KEY_PATH;
     } else if(file_type == FlipBipFileDat) {
-        path = FLIPBIP_DAT_PATH;
+        path = FLIPT_DAT_PATH;
     } else {
-        strcpy(path_buf, FLIPBIP_APP_BASE_FOLDER); // 22
+        strcpy(path_buf, FLIPT_APP_BASE_FOLDER); // 22
         strcpy(path_buf + strlen(path_buf), "/");
         strcpy(path_buf + strlen(path_buf), file_name);
         path = path_buf;
@@ -119,7 +119,7 @@ bool flipbip_has_file(const FlipBipFile file_type, const char* file_name, const 
     return ret;
 }
 
-bool flipbip_save_file(
+bool flipt_save_file(
     const char* settings,
     const FlipBipFile file_type,
     const char* file_name,
@@ -129,13 +129,13 @@ bool flipbip_save_file(
     const char* path_bak;
     char path_buf[FILE_MAX_PATH_LEN] = {0};
     if(file_type == FlipBipFileKey) {
-        path = FLIPBIP_KEY_PATH;
-        path_bak = FLIPBIP_KEY_PATH_BAK;
+        path = FLIPT_KEY_PATH;
+        path_bak = FLIPT_KEY_PATH_BAK;
     } else if(file_type == FlipBipFileDat) {
-        path = FLIPBIP_DAT_PATH;
-        path_bak = FLIPBIP_DAT_PATH_BAK;
+        path = FLIPT_DAT_PATH;
+        path_bak = FLIPT_DAT_PATH_BAK;
     } else {
-        strcpy(path_buf, FLIPBIP_APP_BASE_FOLDER); // 22
+        strcpy(path_buf, FLIPT_APP_BASE_FOLDER); // 22
         strcpy(path_buf + strlen(path_buf), "/");
         strcpy(path_buf + strlen(path_buf), file_name);
         path = path_buf;
@@ -154,7 +154,7 @@ bool flipbip_save_file(
     //     return ret;
     // }
     // try to create the folder
-    storage_simply_mkdir(fs_api, FLIPBIP_APP_BASE_FOLDER);
+    storage_simply_mkdir(fs_api, FLIPT_APP_BASE_FOLDER);
 
     File* settings_file = storage_file_alloc(fs_api);
     if(storage_file_open(settings_file, path, FSAM_WRITE, open_mode)) {
@@ -180,7 +180,7 @@ bool flipbip_save_file(
     return ret;
 }
 
-bool flipbip_save_qrfile(
+bool flipt_save_qrfile(
     const char* qr_msg_prefix,
     const char* qr_msg_content,
     const char* file_name) {
@@ -188,10 +188,10 @@ bool flipbip_save_qrfile(
     strcpy(qr_buf, TEXT_QRFILE);
     strcpy(qr_buf + strlen(qr_buf), qr_msg_prefix);
     strcpy(qr_buf + strlen(qr_buf), qr_msg_content);
-    return flipbip_save_file(qr_buf, FlipBipFileOther, file_name, false);
+    return flipt_save_file(qr_buf, FlipBipFileOther, file_name, false);
 }
 
-bool flipbip_load_file_secure(char* settings) {
+bool flipt_load_file_secure(char* settings) {
     const size_t dlen = FILE_HLEN + FILE_SLEN + 1;
 
     // allocate memory for key/data
@@ -199,7 +199,7 @@ bool flipbip_load_file_secure(char* settings) {
     memzero(data, dlen);
 
     // load k2 from file
-    if(!flipbip_load_file(data, dlen, FlipBipFileKey, NULL)) return false;
+    if(!flipt_load_file(data, dlen, FlipBipFileKey, NULL)) return false;
 
     // check header
     if(data[0] != FILE_HSTR[0] || data[1] != FILE_HSTR[1] || data[2] != FILE_HSTR[2] ||
@@ -213,19 +213,19 @@ bool flipbip_load_file_secure(char* settings) {
 
     // prepare k1
     uint8_t k1[64];
-    flipbip_xtob(FILE_K1, k1, strlen(FILE_K1) / 2);
+    flipt_xtob(FILE_K1, k1, strlen(FILE_K1) / 2);
 
     // load k2 from file buffer (secured by k1)
-    flipbip_cipher(k1, strlen(FILE_K1) / 2, data, data, FILE_KLEN);
+    flipt_cipher(k1, strlen(FILE_K1) / 2, data, data, FILE_KLEN);
     uint8_t k2[128];
-    flipbip_xtob(data, k2, FILE_KLEN / 2);
+    flipt_xtob(data, k2, FILE_KLEN / 2);
     // zero k2 buffer
     memzero(data, FILE_KLEN);
     // seek <-- header
     data -= FILE_HLEN;
 
     // load data from file
-    if(!flipbip_load_file(data, dlen, FlipBipFileDat, NULL)) return false;
+    if(!flipt_load_file(data, dlen, FlipBipFileDat, NULL)) return false;
 
     // check header
     if(data[0] != FILE_HSTR[0] || data[1] != FILE_HSTR[1] || data[2] != FILE_HSTR[2] ||
@@ -240,8 +240,8 @@ bool flipbip_load_file_secure(char* settings) {
     data += FILE_HLEN;
 
     // load settings from file buffer (secured by k2)
-    flipbip_cipher(k2, FILE_KLEN / 2, data, data, FILE_SLEN);
-    flipbip_xtob(data, (unsigned char*)data, FILE_SLEN / 2);
+    flipt_cipher(k2, FILE_KLEN / 2, data, data, FILE_SLEN);
+    flipt_xtob(data, (unsigned char*)data, FILE_SLEN / 2);
 
     // copy to output
     strcpy(settings, data);
@@ -258,7 +258,7 @@ bool flipbip_load_file_secure(char* settings) {
     return true;
 }
 
-bool flipbip_save_file_secure(const char* settings) {
+bool flipt_save_file_secure(const char* settings) {
     const size_t dlen = FILE_HLEN + FILE_SLEN + 1;
 
     // cap settings to 256 bytes
@@ -276,33 +276,33 @@ bool flipbip_save_file_secure(const char* settings) {
 
     // prepare k1
     uint8_t k1[64];
-    flipbip_xtob(FILE_K1, k1, strlen(FILE_K1) / 2);
+    flipt_xtob(FILE_K1, k1, strlen(FILE_K1) / 2);
 
     // generate k2
     uint8_t k2[128];
     random_buffer(k2, FILE_KLEN / 2);
 
     // write k2 to file buffer (secured by k1)
-    flipbip_btox(k2, FILE_KLEN / 2, data);
-    flipbip_cipher(k1, strlen(FILE_K1) / 2, data, data, FILE_KLEN);
+    flipt_btox(k2, FILE_KLEN / 2, data);
+    flipt_cipher(k1, strlen(FILE_K1) / 2, data, data, FILE_KLEN);
 
     // seek <-- header
     data -= FILE_HLEN;
     // save k2 to file
-    flipbip_save_file(data, FlipBipFileKey, NULL, false);
+    flipt_save_file(data, FlipBipFileKey, NULL, false);
     // seek --> header
     data += FILE_HLEN;
     // zero k2 memory
     memzero(data, FILE_KLEN);
 
     // write settings to file buffer (secured by k2)
-    flipbip_btox((uint8_t*)settings, len, data);
-    flipbip_cipher(k2, FILE_KLEN / 2, data, data, FILE_SLEN);
+    flipt_btox((uint8_t*)settings, len, data);
+    flipt_cipher(k2, FILE_KLEN / 2, data, data, FILE_SLEN);
 
     // seek <-- header
     data -= FILE_HLEN;
     // save data to file
-    flipbip_save_file(data, FlipBipFileDat, NULL, false);
+    flipt_save_file(data, FlipBipFileDat, NULL, false);
 
     // clear memory
     memzero(data, dlen);

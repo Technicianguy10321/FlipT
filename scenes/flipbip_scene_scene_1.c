@@ -1,14 +1,14 @@
-#include "../flipbip.h"
-#include "../helpers/flipbip_custom_event.h"
-#include "../views/flipbip_scene_1.h"
+#include "../flipt.h"
+#include "../helpers/flipt_custom_event.h"
+#include "../views/flipt_scene_1.h"
 
-void flipbip_scene_1_callback(FlipBipCustomEvent event, void* context) {
+void flipt_scene_1_callback(FlipBipCustomEvent event, void* context) {
     furi_assert(context);
     FlipBip* app = context;
     view_dispatcher_send_custom_event(app->view_dispatcher, event);
 }
 
-void flipbip_scene_scene_1_on_enter(void* context) {
+void flipt_scene_scene_1_on_enter(void* context) {
     furi_assert(context);
     FlipBip* app = context;
 
@@ -20,12 +20,12 @@ void flipbip_scene_scene_1_on_enter(void* context) {
         view_dispatcher_switch_to_view(app->view_dispatcher, FlipBipViewIdTextInput);
     } else {
         // handle all other modes, these actually use this scene's logic
-        flipbip_scene_1_set_callback(app->flipbip_scene_1, flipbip_scene_1_callback, app);
+        flipt_scene_1_set_callback(app->flipt_scene_1, flipt_scene_1_callback, app);
         view_dispatcher_switch_to_view(app->view_dispatcher, FlipBipViewIdScene1);
     }
 }
 
-bool flipbip_scene_scene_1_on_event(void* context, SceneManagerEvent event) {
+bool flipt_scene_scene_1_on_event(void* context, SceneManagerEvent event) {
     FlipBip* app = context;
     bool consumed = false;
 
@@ -54,7 +54,7 @@ bool flipbip_scene_scene_1_on_event(void* context, SceneManagerEvent event) {
     return consumed;
 }
 
-void flipbip_scene_scene_1_on_exit(void* context) {
+void flipt_scene_scene_1_on_exit(void* context) {
     FlipBip* app = context;
     UNUSED(app);
 }
