@@ -12,6 +12,7 @@
 #include <gui/modules/dialog_ex.h>
 #include <gui/modules/variable_item_list.h>
 #include <gui/modules/text_input.h>
+#include <gui/modules/widget.h>
 #include "scenes/flipt_scene.h"
 #include "views/flipt_scene_1.h"
 #include "flipt_coins.h"
@@ -28,6 +29,7 @@ typedef struct {
     VariableItemList* variable_item_list;
     TextInput* text_input;
     DialogEx* renew_dialog;
+    Widget* usb_signer_widget;
     FlipBipScene1* flipt_scene_1;
     char* mnemonic_menu_text;
     // Settings options
@@ -53,6 +55,7 @@ typedef enum {
     FlipBipViewIdSettings,
     FlipBipViewIdTextInput,
     FlipBipViewRenewConfirm,
+    FlipBipViewUsbSigner,
 } FlipBipViewId;
 
 typedef enum {
@@ -86,5 +89,6 @@ typedef enum {
     SubmenuIndexScene1Renew,
     SubmenuIndexScene1Import,
     SubmenuIndexSettings,
+    SubmenuIndexUsbSigner,
     SubmenuIndexNOP,
 } SubmenuIndex;

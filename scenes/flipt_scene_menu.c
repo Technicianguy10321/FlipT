@@ -60,7 +60,14 @@ void flipt_scene_menu_on_enter(void* context) {
     submenu_add_item(
         app->submenu, "Settings", SubmenuIndexSettings, flipt_scene_menu_submenu_callback, app);
 
-    submenu_set_selected_item(
+        submenu_add_item(
+        app->submenu,
+        "USB Signer Mode",
+        SubmenuIndexUsbSigner,
+        flipt_scene_menu_submenu_callback,
+        app);
+
+submenu_set_selected_item(
         app->submenu, scene_manager_get_scene_state(app->scene_manager, FlipBipSceneMenu));
 
     view_dispatcher_switch_to_view(app->view_dispatcher, FlipBipViewIdMenu);
@@ -103,6 +110,11 @@ bool flipt_scene_menu_on_event(void* context, SceneManagerEvent event) {
             scene_manager_set_scene_state(
                 app->scene_manager, FlipBipSceneMenu, SubmenuIndexSettings);
             scene_manager_next_scene(app->scene_manager, FlipBipSceneSettings);
+            return true;
+        } else if(event.event == SubmenuIndexUsbSigner) {
+            scene_manager_set_scene_state(
+                app->scene_manager, FlipBipSceneMenu, SubmenuIndexUsbSigner);
+            scene_manager_next_scene(app->scene_manager, FlipBipSceneUsbSigner);
             return true;
         } else if(event.event == SubmenuIndexNOP) {
             return true;

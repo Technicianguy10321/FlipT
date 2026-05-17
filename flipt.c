@@ -179,6 +179,12 @@ FlipBip* flipt_app_alloc() {
     view_dispatcher_add_view(
         app->view_dispatcher, FlipBipViewRenewConfirm, dialog_ex_get_view(app->renew_dialog));
 
+    app->usb_signer_widget = widget_alloc();
+    view_dispatcher_add_view(
+        app->view_dispatcher,
+        FlipBipViewUsbSigner,
+        widget_get_view(app->usb_signer_widget));
+
     // End Scene Additions
 
     return app;
@@ -201,6 +207,8 @@ void flipt_app_free(FlipBip* app) {
 
     view_dispatcher_remove_view(app->view_dispatcher, FlipBipViewRenewConfirm);
     dialog_ex_free(app->renew_dialog);
+    view_dispatcher_remove_view(app->view_dispatcher, FlipBipViewUsbSigner);
+    widget_free(app->usb_signer_widget);
 
     view_dispatcher_free(app->view_dispatcher);
     furi_record_close(RECORD_GUI);
