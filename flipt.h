@@ -7,12 +7,12 @@
 #include <stdlib.h>
 //#include <notification/notification_messages.h>
 #include <gui/view_dispatcher.h>
+#include <gui/view.h>
 #include <gui/modules/submenu.h>
 #include <gui/scene_manager.h>
 #include <gui/modules/dialog_ex.h>
 #include <gui/modules/variable_item_list.h>
 #include <gui/modules/text_input.h>
-#include <gui/modules/widget.h>
 #include "scenes/flipt_scene.h"
 #include "views/flipt_scene_1.h"
 #include "flipt_coins.h"
@@ -29,7 +29,7 @@ typedef struct {
     VariableItemList* variable_item_list;
     TextInput* text_input;
     DialogEx* renew_dialog;
-    Widget* usb_signer_widget;
+    View* usb_signer_view;
     FlipBipScene1* flipt_scene_1;
     char* mnemonic_menu_text;
     // Settings options
@@ -82,6 +82,18 @@ typedef enum {
     FlipBipStatusSaveError = 12,
     FlipBipStatusMnemonicCheckError = 13,
 } FlipBipStatus;
+
+typedef enum {
+    FlipTUsbStateWaiting,
+    FlipTUsbStatePairCode,
+    FlipTUsbStatePaired,
+} FlipTUsbState;
+
+typedef struct {
+    FlipTUsbState state;
+    uint32_t pair_code;
+} FlipTUsbSignerModel;
+
 
 // There's a scene ID for each coin, then these scenes are after so need to offset the first entry by at least NUM_COINS
 typedef enum {
